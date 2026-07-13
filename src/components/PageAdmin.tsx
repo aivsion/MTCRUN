@@ -94,6 +94,7 @@ export default function PageAdmin({ setCurrentPage }: PageAdminProps) {
   const handleFileDragStart = (e: React.DragEvent, index: number) => {
     setDraggedIndex(index);
     e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', index.toString());
   };
 
   const handleFileDragOver = (e: React.DragEvent, index: number) => {
@@ -263,7 +264,7 @@ export default function PageAdmin({ setCurrentPage }: PageAdminProps) {
   };
 
   // Convert Files to Base64 with resizing
-  const processFiles = (files: FileList) => {
+  const processFiles = (files: FileList, insertAsPrimary: boolean = false) => {
     const validFiles: File[] = [];
     let errorMsg = '';
 
@@ -348,25 +349,17 @@ export default function PageAdmin({ setCurrentPage }: PageAdminProps) {
       if (successful.length === 0) return;
 
       setUploadedFiles(prev => {
-        const next = [...prev, ...successful.map(s => ({ url: s.url, title: s.title, filename: s.filename }))];
+        const newItems = successful.map(s => ({ url: s.url, title: s.title, filename: s.filename }));
+        const next = insertAsPrimary ? [...newItems, ...prev] : [...prev, ...newItems];
         const primaryImage = next[0]?.url || '';
 
-        // If not editing, the first newly uploaded image is initialized as main preview & sync default text if title is blank
-        if (!isEditing) {
-          setFileBase64(primaryImage);
-          setFormData(f => ({
-            ...f,
-            url: primaryImage,
-            title: f.title || successful[0].title
-          }));
-        } else {
-          // If editing an existing project, keep the existing primary (index 0) as main cover preview and form url
-          setFileBase64(primaryImage);
-          setFormData(f => ({
-            ...f,
-            url: primaryImage
-          }));
-        }
+        // Update preview state and sync default title with first image if appropriate
+        setFileBase64(primaryImage);
+        setFormData(f => ({
+          ...f,
+          url: primaryImage,
+          title: (!f.title || f.title === (prev[0]?.title || '')) ? next[0].title : f.title
+        }));
 
         return next;
       });
@@ -386,14 +379,33 @@ export default function PageAdmin({ setCurrentPage }: PageAdminProps) {
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragOver(false);
+
+    // 1. If dragging an existing thumbnail from our selection list onto the main central area
+    if (draggedIndex !== null) {
+      const nextFiles = [...uploadedFiles];
+      const [draggedItem] = nextFiles.splice(draggedIndex, 1);
+      nextFiles.unshift(draggedItem); // Prepend to make primary (index 0)
+
+      setUploadedFiles(nextFiles);
+      setFileBase64(nextFiles[0].url);
+      setFormData(prev => ({
+        ...prev,
+        url: nextFiles[0].url,
+        title: prev.title === (uploadedFiles[0]?.title || '') ? nextFiles[0].title : prev.title
+      }));
+      setDraggedIndex(null);
+      return;
+    }
+
+    // 2. If dragging a new file from desktop
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      processFiles(e.dataTransfer.files);
+      processFiles(e.dataTransfer.files, true); // insertAsPrimary = true
     }
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
-      processFiles(e.target.files);
+      processFiles(e.target.files, false); // insertAsPrimary = false (add at end to protect cover)
       e.target.value = ''; // Reset input to allow submitting the same file again
     }
   };
@@ -840,7 +852,8 @@ export default function PageAdmin({ setCurrentPage }: PageAdminProps) {
                         <img 
                           src={fileBase64} 
                           alt="Prévisualisation" 
-                          className="w-full h-full object-cover max-h-36"
+                          className="w-full h-full object-cover max-h-36 pointer-events-none"
+                          draggable={false}
                           referrerPolicy="no-referrer"
                         />
                         <div className="absolute inset-0 bg-[#051a0f]/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
@@ -915,6 +928,8 @@ export default function PageAdmin({ setCurrentPage }: PageAdminProps) {
                                 src={file.url} 
                                 alt={file.title} 
                                 className="w-full h-full object-cover pointer-events-none"
+                                draggable={false}
+                                id={`thumbnail-img-${index}`}
                                 referrerPolicy="no-referrer"
                               />
                               {/* Delete individual photo button */}

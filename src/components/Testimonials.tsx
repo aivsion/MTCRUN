@@ -12,6 +12,8 @@ export default function Testimonials() {
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [successMessage, setSuccessMessage] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmittingRef = useRef(false);
 
   useEffect(() => {
     const unsub = subscribeToPublicTestimonials((data) => {
@@ -71,8 +73,7 @@ export default function Testimonials() {
   };
 
   const processFiles = (files: FileList) => {
-    const remainingSlots = 10 - formData.projectPhotos.length;
-    const filesToProcess = Array.from(files).slice(0, remainingSlots);
+    const filesToProcess = Array.from(files);
     let sizeError = false;
 
     filesToProcess.forEach(file => {
@@ -111,7 +112,7 @@ export default function Testimonials() {
               const base64Data = canvas.toDataURL('image/jpeg', 0.5);
               setFormData(prev => ({
                 ...prev,
-                projectPhotos: [...prev.projectPhotos, base64Data].slice(0, 10)
+                projectPhotos: [...prev.projectPhotos, base64Data]
               }));
             };
             img.src = reader.result;
@@ -165,9 +166,13 @@ export default function Testimonials() {
 
   const handeSubmitTestimonial = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.clientName || !formData.comment || !formData.projectType || !formData.city) {
+    if (isSubmittingRef.current) return;
+    if (!formData.clientName.trim() || !formData.comment.trim() || !formData.projectType.trim() || !formData.city.trim()) {
       return;
     }
+
+    isSubmittingRef.current = true;
+    setIsSubmitting(true);
 
     // Default placeholder for project photos if none uploaded
     const finalPhotos = formData.projectPhotos.length > 0
@@ -231,6 +236,9 @@ export default function Testimonials() {
       }
     } catch (err: any) {
       alert("Erreur: " + err.message);
+    } finally {
+      isSubmittingRef.current = false;
+      setIsSubmitting(false);
     }
   };
 
@@ -646,14 +654,14 @@ export default function Testimonials() {
                   />
                 </div>
 
-                {/* Photos of the prestation: Up to 10 photos */}
+                {/* Photos of the prestation: Unlimited photos */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <label className="block text-[10px] font-sans font-bold uppercase tracking-widest text-[#051a0f]">
-                      Photos de Vos Travaux <span className="font-normal text-stone-400 font-sans tracking-tight">(Optionnel - Max 10 photos)</span>
+                      Photos de Vos Travaux <span className="font-normal text-stone-400 font-sans tracking-tight">(Optionnel - Nombre illimité)</span>
                     </label>
                     <span className="font-mono text-xs text-[#C5A059] font-bold">
-                      {formData.projectPhotos.length} / 10
+                      {formData.projectPhotos.length} {formData.projectPhotos.length > 1 ? 'photos' : 'photo'}
                     </span>
                   </div>
 
@@ -684,7 +692,7 @@ export default function Testimonials() {
                         Déposez vos photos ou <span className="text-[#C5A059] underline font-semibold">parcourez votre ordinateur</span>
                       </p>
                       <p className="font-sans text-[10px] text-stone-400 font-medium">
-                        Fichiers JPG, PNG acceptés (Max 10 / <span className="text-rose-500">Max 10 Mo par photo</span>).
+                        Fichiers JPG, PNG acceptés (<span className="text-stone-700">Nombre illimité</span> / <span className="text-rose-500">Max 10 Mo par photo</span>).
                       </p>
                     </div>
                   </div>
@@ -726,9 +734,10 @@ export default function Testimonials() {
 
                   <button
                     type="submit"
-                    className="bg-[#051a0f] hover:bg-[#C5A059] text-white hover:text-[#051a0f] font-sans text-xs tracking-widest uppercase font-semibold px-8 py-4 transition-all duration-300 flex items-center gap-2 border border-transparent hover:border-[#051a0f] cursor-pointer"
+                    disabled={isSubmitting}
+                    className="bg-[#051a0f] hover:bg-[#C5A059] disabled:bg-stone-300 text-white hover:text-[#051a0f] disabled:text-stone-500 font-sans text-xs tracking-widest uppercase font-semibold px-8 py-4 transition-all duration-300 flex items-center gap-2 border border-transparent hover:border-[#051a0f] cursor-pointer disabled:cursor-not-allowed"
                   >
-                    <span>Soumettre mon Témoignage</span>
+                    <span>{isSubmitting ? "Envoi en cours..." : "Soumettre mon Témoignage"}</span>
                   </button>
                 </div>
 

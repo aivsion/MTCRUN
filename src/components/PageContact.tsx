@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
 import { DIRIGEANT_PORTRAIT, MAP_PIN_URL } from '../data';
 import { Phone, Mail, MapPin, Send, CheckCircle } from 'lucide-react';
@@ -14,11 +14,14 @@ export default function PageContact() {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmittingRef = useRef(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.fullName || !formData.email || !formData.message) return;
+    if (isSubmittingRef.current) return;
+    if (!formData.fullName.trim() || !formData.email.trim() || !formData.message.trim()) return;
 
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
     
     try {
@@ -51,6 +54,7 @@ export default function PageContact() {
       console.error(e);
       alert("Une erreur s'est produite lors de l'envoi de votre message. Veuillez vérifier votre configuration EmailJS.");
     } finally {
+      isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
   };
