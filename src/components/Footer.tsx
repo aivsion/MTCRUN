@@ -9,7 +9,7 @@ export default function Footer({ setCurrentPage, openModal }: FooterProps) {
   const links = [
     {
       label: 'Mentions Légales',
-      content: 'MTC RUN CONSTRUCTION\nEntreprise Individuelle dirigée par Sébastien Boistel\nSiège social : Bureau 45 Allée des Basilics, Bois Rouge, 97460 Saint-Paul, La Réunion\nEmail : mtcrunconstruction@gmail.com\nTéléphone : 0692 596 520\nSIRET : 10236343900013\nCode APE : 4399C (Gros oeuvres / Travaux de charpente)\n\nHébergeur : Google Cloud Run Container Service'
+      content: 'MTC RUN CONSTRUCTION\nSociété à responsabilité limitée à associé unique\nCapital social : 100 euros\n\nSiège social : 45 Allée des Basilics, Bois Rouge, 97460 Saint-Paul, La Réunion\nRCS Saint-Denis de La Réunion : 102 363 439\nSIRET : 10236343900013\nCode APE : 4399C (Gros oeuvres / Travaux de charpente)\n\nGérant et directeur de la publication : Sébastien Boistel\nEmail : mtcrunconstruction@gmail.com\nTéléphone : 0692 596 520\n\nHébergeur : Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre (hostinger.fr)'
     },
     {
       label: 'Politique de Confidentialité',
