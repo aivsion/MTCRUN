@@ -14,7 +14,20 @@ service cloud.firestore {
     }
 
     match /contacts/{contactId} {
-      allow create, update: if true;
+      function isValidContact(data) {
+        return data.fullName is string && data.fullName.size() > 0 && data.fullName.size() <= 200
+          && data.email is string && data.email.size() > 0 && data.email.size() <= 300
+          && (data.get('phone', '') is string && data.get('phone', '').size() <= 50)
+          && (data.get('projectType', '') is string && data.get('projectType', '').size() <= 100)
+          && data.message is string && data.message.size() > 0 && data.message.size() <= 5000
+          && (data.get('createdAt', 0) is number)
+          && (data.get('read', false) is bool);
+      }
+
+      // Creation publique validee ; update reserve a l'admin, sinon n'importe qui
+      // peut ecraser les demandes de devis existantes (IDs previsibles).
+      allow create: if isValidContact(incoming());
+      allow update: if isAdmin();
       allow read, delete: if isAdmin();
     }
 
