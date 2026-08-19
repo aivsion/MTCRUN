@@ -58,9 +58,23 @@
         "@type": "AdministrativeArea",
         "name": "La Réunion"
       },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "18:00"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/mtcrun.construction",
+        "https://www.instagram.com/mtcrun.construction"
+      ],
       "founder": {
         "@type": "Person",
-        "name": "Sébastien Boistel"
+        "name": "Sébastien Boistel",
+        "jobTitle": "Gérant",
+        "sameAs": "https://www.linkedin.com/in/sebastien-boistel-48135442b"
       },
       "knowsAbout": [
         "Menuiserie bois",
@@ -75,7 +89,58 @@
   </script>
 </head>
 <body>
-  <div id="root"></div>
+  <!--
+    Le contenu ci-dessous est un repli lisible par les moteurs de recherche.
+    React le remplace integralement au chargement (createRoot().render() vide
+    le conteneur), donc aucun visiteur ne le voit. Il existe parce que le site
+    est une application monopage : sans lui, le HTML servi ne contient aucun mot
+    et Google doit executer le JavaScript pour trouver le moindre contenu.
+    A garder synchronise avec les prestations reelles.
+  -->
+  <div id="root">
+    <header>
+      <h1>MTC RUN CONSTRUCTION — Menuiserie et charpente bois à La Réunion</h1>
+      <p>
+        Artisan du bois à Saint-Paul, nous concevons et réalisons vos ouvrages en bois
+        sur toute l'île de La Réunion : charpente traditionnelle, menuiserie sur mesure
+        et aménagements extérieurs. Devis gratuit pour les particuliers comme pour les
+        professionnels du bâtiment, architectes et promoteurs.
+      </p>
+    </header>
+
+    <main>
+      <h2>Nos prestations</h2>
+      <ul>
+        <li>Menuiserie bois sur mesure : portes, fenêtres, agencements intérieurs</li>
+        <li>Charpente traditionnelle : assemblages, structures en bois massif, kiosques</li>
+        <li>Terrasses, varangues et pergolas en bois</li>
+        <li>Garde-corps, caillebotis, façades bois</li>
+        <li>Rénovation et réhabilitation d'ouvrages bois</li>
+      </ul>
+
+      <h2>Zone d'intervention et horaires</h2>
+      <p>
+        Nous intervenons sur toute l'île de La Réunion, du lundi au vendredi de 8h à 18h.
+        Nos ouvrages sont conçus pour résister au climat tropical, aux embruns et aux
+        contraintes cycloniques de l'île.
+      </p>
+
+      <h2>Nous contacter</h2>
+      <p>
+        MTC RUN CONSTRUCTION<br />
+        45 Allée des Basilics, Bois Rouge, 97460 Saint-Paul, La Réunion<br />
+        Téléphone : <a href="tel:+262692596520">0692 59 65 20</a><br />
+        E-mail : <a href="mailto:mtcrunconstruction@gmail.com">mtcrunconstruction@gmail.com</a>
+      </p>
+
+      <nav>
+        <a href="/">Accueil</a>
+        <a href="/prestations">Prestations</a>
+        <a href="/galerie">Réalisations</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </main>
+  </div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

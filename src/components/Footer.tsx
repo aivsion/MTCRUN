@@ -1,4 +1,5 @@
 import { Page } from '../types';
+import { Facebook, Instagram, Linkedin } from 'lucide-react';
 
 interface FooterProps {
   setCurrentPage: (page: Page) => void;
@@ -37,10 +38,73 @@ export default function Footer({ setCurrentPage, openModal }: FooterProps) {
           <p className="text-gray-400 text-xs md:text-sm font-sans tracking-wide max-w-sm">
             © 2026 MTC RUN. Maîtrise Artisanale &amp; Excellence Architecturale.
           </p>
+
+          {/* QR vers la fiche Google : utile surtout pour passer de l'ordinateur au téléphone */}
+          <div className="flex items-center gap-3 pt-2">
+            <img
+              src="/qr-avis-google.png"
+              alt="QR code vers les avis Google de MTC RUN CONSTRUCTION"
+              width={72}
+              height={72}
+              className="w-[72px] h-[72px] bg-white p-1 rounded-sm"
+            />
+            <span className="text-gray-500 text-[10px] font-sans uppercase tracking-widest leading-relaxed">
+              Nos avis
+              <br />
+              Google
+            </span>
+          </div>
+
+          {/* Réseaux sociaux : liens sortants réels, utiles aux visiteurs et au référencement */}
+          <div className="flex items-center gap-4 pt-1">
+            <a
+              href="https://www.facebook.com/mtcrun.construction"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="MTC RUN CONSTRUCTION sur Facebook"
+              className="text-gray-400 hover:text-[#C5A059] transition-colors duration-300"
+            >
+              <Facebook className="w-5 h-5" />
+            </a>
+            <a
+              href="https://www.instagram.com/mtcrun.construction"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="MTC RUN CONSTRUCTION sur Instagram"
+              className="text-gray-400 hover:text-[#C5A059] transition-colors duration-300"
+            >
+              <Instagram className="w-5 h-5" />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/sebastien-boistel-48135442b"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Sébastien Boistel sur LinkedIn"
+              className="text-gray-400 hover:text-[#C5A059] transition-colors duration-300"
+            >
+              <Linkedin className="w-5 h-5" />
+            </a>
+          </div>
         </div>
 
         {/* Right column */}
         <div className="flex flex-wrap gap-x-6 gap-y-3 justify-start md:justify-end max-w-xl">
+          <a
+            href="https://g.page/r/CTTLkbcYYtGpEBI"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#C5A059] hover:text-white text-xs font-sans tracking-wider transition-colors duration-300"
+          >
+            ★ Consultez nos avis Google
+          </a>
+          <a
+            href="https://g.page/r/CTTLkbcYYtGpEBI/review"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#C5A059] hover:text-white text-xs font-sans tracking-wider transition-colors duration-300"
+          >
+            Laissez-nous un avis
+          </a>
           {links.map((link, idx) => (
             <button
               key={idx}

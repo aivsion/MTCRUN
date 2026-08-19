@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
 import { DIRIGEANT_PORTRAIT, MAP_PIN_URL } from '../data';
-import { Phone, Mail, MapPin, Send, CheckCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, CheckCircle, Clock } from 'lucide-react';
 import { motion } from 'motion/react';
 
 export default function PageContact() {
@@ -143,6 +143,16 @@ export default function PageContact() {
                       <span className="block font-sans text-[10px] tracking-widest text-gray-400 uppercase font-bold">Bureau</span>
                       <span className="font-sans text-sm md:text-base text-gray-700 font-light block leading-relaxed">
                         45 Allée des Basilics, Bois Rouge, <br />97460 Saint-Paul, La Réunion
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <Clock className="w-5 h-5 text-[#C5A059] mt-1 flex-shrink-0" />
+                    <div>
+                      <span className="block font-sans text-[10px] tracking-widest text-gray-400 uppercase font-bold">Horaires</span>
+                      <span className="font-sans text-sm md:text-base text-gray-700 font-light block leading-relaxed">
+                        Du lundi au vendredi, 8h – 18h<br />Intervention sur toute l'île
                       </span>
                     </div>
                   </div>
