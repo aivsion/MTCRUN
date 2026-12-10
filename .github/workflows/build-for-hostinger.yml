@@ -26,13 +26,11 @@ jobs:
         run: npm install
 
       - name: 🏗️ Compiler le site (Build)
+        # npm run build génère aussi les pages prérendues et la vraie 404.html
+        # (scripts/prerender.ts). Le .htaccess vient de public/.htaccess :
+        # ne pas l'écraser ici, sinon les redirections et la 404 sont perdues.
         run: |
           npm run build
-          cp dist/index.html dist/404.html
-          echo 'RewriteEngine On' > dist/.htaccess
-          echo 'RewriteCond %{REQUEST_FILENAME} !-f' >> dist/.htaccess
-          echo 'RewriteCond %{REQUEST_FILENAME} !-d' >> dist/.htaccess
-          echo 'RewriteRule . /index.html [L]' >> dist/.htaccess
 
       - name: 🚀 Envoyer le résultat sur la branche 'production-hostinger'
         uses: peaceiris/actions-gh-pages@v3

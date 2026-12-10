@@ -2,6 +2,7 @@ import { Page } from '../types';
 import { LOGO_URL } from '../data';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
+import NavLink from './NavLink';
 
 interface HeaderProps {
   currentPage: Page;
@@ -14,17 +15,8 @@ export default function Header({ currentPage, setCurrentPage, scrollToSection }:
 
   const handleNav = (page: Page, sectionId?: string) => {
     setIsOpen(false);
+    // setCurrentPage met aussi l'URL à jour (voir navigate dans App.tsx)
     setCurrentPage(page);
-
-    // Update the URL properly so 404 and page refreshes work beautifully
-    let path = '/';
-    if (page === 'contact') path = '/contact';
-    else if (page === 'prestations') path = '/prestations';
-    else if (page === 'galerie') path = '/galerie';
-    
-    if (window.location.pathname !== path) {
-      window.history.pushState({}, '', path);
-    }
 
     if (sectionId) {
       // Delay slightly to allow page routing state to commit if switching pages
@@ -41,10 +33,11 @@ export default function Header({ currentPage, setCurrentPage, scrollToSection }:
       <div className="max-w-7xl mx-auto px-6 md:px-12 h-24 flex items-center justify-between">
         {/* Logo Container */}
         <div className="flex items-center">
-          <button 
-            onClick={() => handleNav('accueil')} 
+          <NavLink 
+            page="accueil" 
+            navigate={() => handleNav('accueil')} 
             className="group flex items-center gap-4 focus:outline-none"
-            aria-label="MTC RUN HOME"
+            aria-label="MTC RUN CONSTRUCTION, retour à l'accueil"
           >
             <div className="relative w-16 h-16 md:w-20 md:h-20 -my-2 flex-shrink-0">
               <img
@@ -62,13 +55,14 @@ export default function Header({ currentPage, setCurrentPage, scrollToSection }:
                 CONSTRUCTION
               </span>
             </div>
-          </button>
+          </NavLink>
         </div>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8 lg:gap-10">
-          <button
-            onClick={() => handleNav('accueil')}
+          <NavLink
+            page="accueil"
+            navigate={() => handleNav('accueil')}
             className={`font-sans text-[11px] uppercase tracking-[0.1em] transition-all duration-300 focus:outline-none ${
               currentPage === 'accueil'
                 ? 'text-[#C5A059] font-medium border-b-2 border-[#C5A059] pb-1'
@@ -76,9 +70,10 @@ export default function Header({ currentPage, setCurrentPage, scrollToSection }:
             }`}
           >
             Accueil
-          </button>
-          <button
-            onClick={() => handleNav('galerie')}
+          </NavLink>
+          <NavLink
+            page="galerie"
+            navigate={() => handleNav('galerie')}
             className={`font-sans text-[11px] uppercase tracking-[0.1em] transition-all duration-300 focus:outline-none ${
               currentPage === 'galerie'
                 ? 'text-[#C5A059] font-medium border-b-2 border-[#C5A059] pb-1'
@@ -86,9 +81,10 @@ export default function Header({ currentPage, setCurrentPage, scrollToSection }:
             }`}
           >
             Réalisations
-          </button>
-          <button
-            onClick={() => handleNav('prestations')}
+          </NavLink>
+          <NavLink
+            page="prestations"
+            navigate={() => handleNav('prestations')}
             className={`font-sans text-[11px] uppercase tracking-[0.1em] transition-all duration-300 focus:outline-none ${
               currentPage === 'prestations'
                 ? 'text-[#C5A059] font-medium border-b-2 border-[#C5A059] pb-1'
@@ -96,36 +92,40 @@ export default function Header({ currentPage, setCurrentPage, scrollToSection }:
             }`}
           >
             Prestations
-          </button>
-          <button
-            onClick={() => handleNav('accueil', 'durabilite-section')}
+          </NavLink>
+          <NavLink
+            page="accueil"
+            navigate={() => handleNav('accueil', 'durabilite-section')}
             className="font-sans text-[11px] uppercase tracking-[0.1em] text-gray-300 hover:text-[#C5A059] pb-1 transition-all duration-300 focus:outline-none"
           >
             Engagements
-          </button>
-          <button
-            onClick={() => handleNav('accueil', 'temoignages-section')}
+          </NavLink>
+          <NavLink
+            page="accueil"
+            navigate={() => handleNav('accueil', 'temoignages-section')}
             className="font-sans text-[11px] uppercase tracking-[0.1em] text-gray-300 hover:text-[#C5A059] pb-1 transition-all duration-300 focus:outline-none"
           >
             Témoignages
-          </button>
-          <button
-            onClick={() => handleNav('accueil', 'heritage-section')}
+          </NavLink>
+          <NavLink
+            page="accueil"
+            navigate={() => handleNav('accueil', 'heritage-section')}
             className="font-sans text-[11px] uppercase tracking-[0.1em] text-gray-300 hover:text-[#C5A059] pb-1 transition-all duration-300 focus:outline-none"
           >
             Identité
-          </button>
+          </NavLink>
         </nav>
 
         {/* CTA button */}
         <div className="hidden md:block">
-          <button
-            onClick={() => handleNav('contact')}
+          <NavLink
+            page="contact"
+            navigate={() => handleNav('contact')}
             className="bg-transparent border border-[#C5A059] hover:bg-[#C5A059] text-[#C5A059] hover:text-white font-sans text-xs tracking-wider uppercase font-medium px-6 py-3.5 transition-all duration-500 flex items-center gap-2 group cursor-pointer"
           >
             DEMANDER UN RDV
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform duration-300" />
-          </button>
+          </NavLink>
         </div>
 
         {/* Mobile menu trigger */}
@@ -133,7 +133,7 @@ export default function Header({ currentPage, setCurrentPage, scrollToSection }:
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="text-gray-300 hover:text-[#C5A059] focus:outline-none p-2"
-            aria-label="Toggle Menu"
+            aria-label="Ouvrir ou fermer le menu"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -144,56 +144,63 @@ export default function Header({ currentPage, setCurrentPage, scrollToSection }:
       {isOpen && (
         <div className="md:hidden bg-[#051a0f] border-b border-[#C5A059]/20">
           <div className="px-6 pt-2 pb-6 flex flex-col gap-5 text-left">
-            <button
-              onClick={() => handleNav('accueil')}
+            <NavLink
+              page="accueil"
+              navigate={() => handleNav('accueil')}
               className={`font-sans text-sm uppercase tracking-wider text-left py-2 focus:outline-none ${
                 currentPage === 'accueil' ? 'text-[#C5A059] font-medium' : 'text-gray-300'
               }`}
             >
               Accueil
-            </button>
-            <button
-              onClick={() => handleNav('galerie')}
+            </NavLink>
+            <NavLink
+              page="galerie"
+              navigate={() => handleNav('galerie')}
               className={`font-sans text-sm uppercase tracking-wider text-left py-2 focus:outline-none ${
                 currentPage === 'galerie' ? 'text-[#C5A059] font-medium' : 'text-gray-300'
               }`}
             >
               Réalisations
-            </button>
-            <button
-              onClick={() => handleNav('prestations')}
+            </NavLink>
+            <NavLink
+              page="prestations"
+              navigate={() => handleNav('prestations')}
               className={`font-sans text-sm uppercase tracking-wider text-left py-2 focus:outline-none ${
                 currentPage === 'prestations' ? 'text-[#C5A059] font-medium' : 'text-gray-300'
               }`}
             >
               Prestations
-            </button>
-            <button
-              onClick={() => handleNav('accueil', 'durabilite-section')}
+            </NavLink>
+            <NavLink
+              page="accueil"
+              navigate={() => handleNav('accueil', 'durabilite-section')}
               className="font-sans text-sm uppercase tracking-wider text-left py-2 text-gray-300 text-left focus:outline-none"
             >
               Engagements
-            </button>
-            <button
-              onClick={() => handleNav('accueil', 'temoignages-section')}
+            </NavLink>
+            <NavLink
+              page="accueil"
+              navigate={() => handleNav('accueil', 'temoignages-section')}
               className="font-sans text-sm uppercase tracking-wider text-left py-2 text-gray-300 text-left focus:outline-none"
             >
               Témoignages
-            </button>
-            <button
-              onClick={() => handleNav('accueil', 'heritage-section')}
+            </NavLink>
+            <NavLink
+              page="accueil"
+              navigate={() => handleNav('accueil', 'heritage-section')}
               className="font-sans text-sm uppercase tracking-wider text-left py-2 text-gray-300 text-left focus:outline-none"
             >
               Identité
-            </button>
+            </NavLink>
             <div className="h-px bg-[#C5A059]/10 my-1"></div>
-            <button
-              onClick={() => handleNav('contact')}
+            <NavLink
+              page="contact"
+              navigate={() => handleNav('contact')}
               className="w-full text-center bg-[#C5A059] hover:bg-[#b08d48] text-[#051a0f] font-sans text-xs tracking-wider uppercase font-bold py-4 transition-all duration-300 flex items-center justify-center gap-2"
             >
               DEMANDER UN RDV
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </NavLink>
           </div>
         </div>
       )}

@@ -1,5 +1,7 @@
 import { Page } from '../types';
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
+import { CONTACT, POLITIQUE_CONFIDENTIALITE, POLITIQUE_COOKIES } from '../data';
+import NavLink from './NavLink';
 
 interface FooterProps {
   setCurrentPage: (page: Page) => void;
@@ -9,16 +11,12 @@ interface FooterProps {
 export default function Footer({ setCurrentPage, openModal }: FooterProps) {
   const links = [
     {
-      label: 'Mentions Légales',
-      content: 'MTC RUN CONSTRUCTION\nSociété à responsabilité limitée à associé unique\nCapital social : 100 euros\n\nSiège social : 45 Allée des Basilics, Bois Rouge, 97460 Saint-Paul, La Réunion\nRCS Saint-Denis de La Réunion : 102 363 439\nSIRET : 10236343900013\nCode APE : 4399C (Gros oeuvres / Travaux de charpente)\n\nGérant et directeur de la publication : Sébastien Boistel\nEmail : mtcrunconstruction@gmail.com\nTéléphone : 0692 596 520\n\nHébergeur : Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre (hostinger.fr)'
-    },
-    {
       label: 'Politique de Confidentialité',
-      content: 'Chez MTC RUN CONSTRUCTION, nous accordons une importance primordiale à la protection de vos données. Les informations récoltées via notre formulaire de contact (nom, email, téléphone, type de projet et description) sont utilisées uniquement dans le cadre de votre demande de consultation et de la relation commerciale qui peut en découler. Vos données ne sont jamais vendues, cédées ou transmises à des tiers sans votre consentement explicite.'
+      content: POLITIQUE_CONFIDENTIALITE
     },
     {
       label: 'Paramètres des Cookies',
-      content: 'Nous utilisons uniquement des cookies techniques essentiels au bon fonctionnement et à l\'affichage de notre plateforme. Aucun traceur publicitaire ou de profilage tiers n\'est actif sur notre site vitrine.'
+      content: POLITIQUE_COOKIES
     },
     {
       label: 'Rapport de Durabilité',
@@ -38,6 +36,43 @@ export default function Footer({ setCurrentPage, openModal }: FooterProps) {
           <p className="text-gray-400 text-xs md:text-sm font-sans tracking-wide max-w-sm">
             © 2026 MTC RUN. Maîtrise Artisanale &amp; Excellence Architecturale.
           </p>
+
+          {/* Coordonnées (nom, adresse, téléphone) : identiques au Kbis et à la fiche Google */}
+          <address className="not-italic text-gray-400 text-xs font-sans leading-relaxed max-w-sm">
+            MTC RUN CONSTRUCTION — charpente et menuiserie bois
+            <br />
+            45 Allée des Basilics, Bois Rouge, 97460 Saint-Paul, La Réunion
+            <br />
+            <a href={CONTACT.phoneHref} className="hover:text-[#C5A059] transition-colors duration-300">
+              {CONTACT.phoneDisplay}
+            </a>
+            {' · '}
+            <a href={`mailto:${CONTACT.email}`} className="hover:text-[#C5A059] transition-colors duration-300">
+              {CONTACT.email}
+            </a>
+          </address>
+
+          {/* Plan du site en liens texte : aide Google à découvrir chaque page */}
+          <nav aria-label="Plan du site" className="flex flex-wrap gap-x-5 gap-y-2">
+            {([
+              ['accueil', 'Accueil'],
+              ['prestations', 'Prestations'],
+              ['galerie', 'Réalisations'],
+              ['contact', 'Devis et contact'],
+            ] as const).map(([page, label]) => (
+              <NavLink
+                key={page}
+                page={page}
+                navigate={(p) => {
+                  setCurrentPage(p);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="text-gray-300 hover:text-[#C5A059] text-xs font-sans tracking-wider transition-colors duration-300"
+              >
+                {label}
+              </NavLink>
+            ))}
+          </nav>
 
           {/* QR vers la fiche Google : utile surtout pour passer de l'ordinateur au téléphone */}
           <div className="flex items-center gap-3 pt-2">
@@ -90,7 +125,7 @@ export default function Footer({ setCurrentPage, openModal }: FooterProps) {
         {/* Right column */}
         <div className="flex flex-wrap gap-x-6 gap-y-3 justify-start md:justify-end max-w-xl">
           <a
-            href="https://g.page/r/CTTLkbcYYtGpEBI"
+            href={CONTACT.googleBusinessUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#C5A059] hover:text-white text-xs font-sans tracking-wider transition-colors duration-300"
@@ -98,13 +133,23 @@ export default function Footer({ setCurrentPage, openModal }: FooterProps) {
             ★ Consultez nos avis Google
           </a>
           <a
-            href="https://g.page/r/CTTLkbcYYtGpEBI/review"
+            href={`${CONTACT.googleBusinessUrl}/review`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#C5A059] hover:text-white text-xs font-sans tracking-wider transition-colors duration-300"
           >
             Laissez-nous un avis
           </a>
+          <NavLink
+            page="mentions-legales"
+            navigate={(p) => {
+              setCurrentPage(p);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="text-gray-400 hover:text-[#C5A059] text-xs font-sans tracking-wider transition-colors duration-300"
+          >
+            Mentions Légales
+          </NavLink>
           {links.map((link, idx) => (
             <button
               key={idx}

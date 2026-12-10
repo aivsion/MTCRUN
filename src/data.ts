@@ -169,3 +169,19 @@ export const testimonials: Testimonial[] = [];
 
 export const galleryPhotos: GalleryPhoto[] = [];
 
+
+// Coordonnées publiques (identiques au Kbis et au JSON-LD de index.html).
+// Garder exactement la même écriture que sur la fiche Google Business Profile.
+export const CONTACT = {
+  phoneDisplay: '0692 59 65 20',
+  phoneHref: 'tel:+262692596520',
+  email: 'mtcrunconstruction@gmail.com',
+  googleBusinessUrl: 'https://g.page/r/CTTLkbcYYtGpEBI',
+};
+
+// Mentions légales : affichées sur la page /mentions-legales.
+export const MENTIONS_LEGALES = 'MTC RUN CONSTRUCTION\nSociété à responsabilité limitée à associé unique\nCapital social : 100 euros\n\nSiège social : 45 Allée des Basilics, Bois Rouge, 97460 Saint-Paul, La Réunion\nRCS Saint-Denis de La Réunion : 102 363 439\nSIRET : 10236343900013\nCode APE : 4399C (Gros oeuvres / Travaux de charpente)\n\nGérant et directeur de la publication : Sébastien Boistel\nEmail : mtcrunconstruction@gmail.com\nTéléphone : 0692 59 65 20\n\nHébergeur : Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre (hostinger.fr)';
+
+export const POLITIQUE_CONFIDENTIALITE = 'Chez MTC RUN CONSTRUCTION, nous accordons une importance primordiale à la protection de vos données. Les informations récoltées via notre formulaire de contact (nom, email, téléphone, type de projet et description) sont utilisées uniquement dans le cadre de votre demande de consultation et de la relation commerciale qui peut en découler. Vos données ne sont jamais vendues, cédées ou transmises à des tiers sans votre consentement explicite.';
+
+export const POLITIQUE_COOKIES = 'Nous utilisons uniquement des cookies techniques essentiels au bon fonctionnement et à l\'affichage de notre plateforme. Aucun traceur publicitaire ou de profilage tiers n\'est actif sur notre site vitrine.';

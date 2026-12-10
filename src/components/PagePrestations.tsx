@@ -2,6 +2,7 @@ import { domains, DETAIL_ARCHITECTURAL_IMG } from '../data';
 import { Layers, TreePine, Building2, Home, Check, Hammer, Briefcase, ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Page } from '../types';
+import NavLink from './NavLink';
 
 interface PagePrestationsProps {
   setCurrentPage: (page: Page) => void;
@@ -56,11 +57,11 @@ export default function PagePrestations({ setCurrentPage, setGalleryFilter }: Pa
             Savoir-Faire D'Exception
           </span>
           <h1 className="font-serif text-4xl md:text-6xl font-medium tracking-normal">
-            Nos Domaines d'Expertise
+            Charpente, menuiserie et aménagements bois sur mesure
           </h1>
           <div className="w-16 h-0.5 bg-[#C5A059] mx-auto my-4"></div>
           <p className="font-sans text-gray-300 font-light text-base md:text-xl max-w-2xl mx-auto leading-relaxed">
-            Une approche intégrée du bâtiment où la rigueur structurelle de la maçonnerie rencontre l'élégance du design bois.
+            Nos domaines d'expertise : charpente traditionnelle, menuiserie et aménagements extérieurs en bois à La Réunion, pour les particuliers comme pour les professionnels du bâtiment.
           </p>
         </div>
       </section>
@@ -83,7 +84,8 @@ export default function PagePrestations({ setCurrentPage, setGalleryFilter }: Pa
               <div className="w-full md:w-2/5 relative h-64 md:h-auto overflow-hidden">
                 <img
                   src={domain.imageUrl}
-                  alt={domain.title}
+                  alt={`${domain.title.replace('BOIS', 'bois')} : ${domain.bullets[0].toLowerCase()}`}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
@@ -93,14 +95,15 @@ export default function PagePrestations({ setCurrentPage, setGalleryFilter }: Pa
                 </div>
                 
                 {/* Petit bouton "voir plus" persistant sur l'image */}
-                <button
-                  type="button"
-                  onClick={() => handleViewGallery(domain.id)}
+                <NavLink
+                  page="galerie"
+                  navigate={() => handleViewGallery(domain.id)}
+                  aria-label={`Voir nos réalisations : ${domain.title}`}
                   className="absolute bottom-4 right-4 bg-white/95 hover:bg-[#C5A059] text-[#051a0f] hover:text-white font-sans text-[10px] font-bold tracking-wider uppercase px-3 py-2 border border-[#C5A059]/35 shadow-md flex items-center gap-1 cursor-pointer z-10 transition-all duration-300 active:scale-95 animate-fadeIn"
                 >
                   Voir plus
                   <ArrowRight className="w-3 h-3" />
-                </button>
+                </NavLink>
               </div>
 
               {/* Text side */}
@@ -135,14 +138,14 @@ export default function PagePrestations({ setCurrentPage, setGalleryFilter }: Pa
 
                   {/* Lien élégant vers réalisations */}
                   <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={() => handleViewGallery(domain.id)}
+                    <NavLink
+                      page="galerie"
+                      navigate={() => handleViewGallery(domain.id)}
                       className="inline-flex items-center gap-1.5 bg-[#051a0f]/5 hover:bg-[#051a0f] text-[#051a0f] hover:text-[#C5A059] font-sans text-[10px] font-bold tracking-widest uppercase px-4 py-2.5 border border-stone-200 hover:border-[#051a0f] transition-all duration-300 cursor-pointer w-full justify-center md:w-auto"
                     >
                       <span>Découvrir nos réalisations</span>
                       <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                    </NavLink>
                   </div>
                 </div>
               </div>
@@ -161,7 +164,8 @@ export default function PagePrestations({ setCurrentPage, setGalleryFilter }: Pa
               <div className="relative aspect-[4/3] md:aspect-[16/10] lg:aspect-[4/5] overflow-hidden border border-[#C5A059]/30 shadow-2xl">
                 <img
                   src={DETAIL_ARCHITECTURAL_IMG}
-                  alt="Jonction parfaite maçonnerie et charpente d'exception"
+                  alt="Détail d'assemblage d'une charpente en bois"
+                  loading="lazy"
                   className="w-full h-full object-cover filter brightness-[0.85] scale-102"
                   referrerPolicy="no-referrer"
                 />
@@ -187,13 +191,14 @@ export default function PagePrestations({ setCurrentPage, setGalleryFilter }: Pa
               </div>
 
               <div className="pt-6">
-                <button
-                  onClick={() => setCurrentPage('contact')}
-                  className="bg-[#C5A059] hover:bg-[#b08d48] text-[#051a0f] font-sans text-xs tracking-wider uppercase font-bold px-8 py-4 transition-all duration-300 flex items-center gap-2 group cursor-pointer"
+                <NavLink
+                  page="contact"
+                  navigate={setCurrentPage}
+                  className="bg-[#C5A059] hover:bg-[#b08d48] text-[#051a0f] font-sans text-xs tracking-wider uppercase font-bold px-8 py-4 transition-all duration-300 inline-flex items-center gap-2 group cursor-pointer"
                 >
                   VOUS AVEZ UN PROJET ?
                   <Check className="w-4 h-4 translate-y-[0px] group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
               </div>
             </div>
           </div>

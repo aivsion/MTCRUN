@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Page, GalleryPhoto } from './types';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -6,13 +6,17 @@ import PageAccueil from './components/PageAccueil';
 import PagePrestations from './components/PagePrestations';
 import PageGalerie from './components/PageGalerie';
 import PageContact from './components/PageContact';
-import PageAdmin from './components/PageAdmin';
+import PageMentionsLegales from './components/PageMentionsLegales';
 import Page404 from './components/Page404';
+import { applyPageSeo, pageFromPath, pagePath } from './seo';
+// L'administration (1 500 lignes) n'est chargée que si on ouvre /admin :
+// les visiteurs ne téléchargent plus ce code.
+const PageAdmin = lazy(() => import('./components/PageAdmin'));
 import { subscribeToGalleryPhotos } from './utils/galleryStorage';
 import { X, Check, ChevronLeft, ChevronRight, Maximize } from 'lucide-react';
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<Page>('accueil');
+  const [currentPage, setCurrentPage] = useState<Page>(() => pageFromPath(window.location.pathname));
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
   const [galleryFilter, setGalleryFilter] = useState<'TOUTES' | 'CHARPENTE BOIS' | 'AMÉNAGEMENTS BOIS' | 'MENUISERIE BOIS'>('TOUTES');
 
@@ -25,27 +29,17 @@ export default function App() {
   }, []);
 
 
-  // Route URL listener for /ADMIN or /admin
+  // Lecture de l'URL : chaque page a sa propre adresse (/prestations, /galerie...)
   useEffect(() => {
     const handleUrlChange = () => {
-      const path = window.location.pathname.toUpperCase();
       const hash = window.location.hash.toUpperCase();
-      
-      if (path === '/ADMIN' || path === '/ADMIN/' || hash === '#/ADMIN' || hash === '#ADMIN') {
+      if (hash === '#/ADMIN' || hash === '#ADMIN') {
         setCurrentPage('admin');
-      } else if (path === '/CONTACT' || path === '/CONTACT/') {
-        setCurrentPage('contact');
-      } else if (path === '/PRESTATIONS' || path === '/PRESTATIONS/') {
-        setCurrentPage('prestations');
-      } else if (path === '/GALERIE' || path === '/GALERIE/' || path === '/REALISATIONS' || path === '/REALISATIONS/') {
-        setCurrentPage('galerie');
-      } else if (path === '/' || path === '' || path === '/INDEX.HTML') {
-        setCurrentPage('accueil');
-      } else {
-        setCurrentPage('404');
+        return;
       }
+      setCurrentPage(pageFromPath(window.location.pathname));
     };
-    
+
     // Check initially on mount
     handleUrlChange();
 
@@ -58,6 +52,23 @@ export default function App() {
       window.removeEventListener('hashchange', handleUrlChange);
     };
   }, []);
+
+  // Navigation interne : change la page ET l'URL, pour que chaque page
+  // ait une adresse partageable et indexable.
+  const navigate = useCallback((page: Page) => {
+    setCurrentPage(page);
+    if (page === '404') return;
+    const path = pagePath(page);
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+  }, []);
+
+  // Balises de référencement propres à chaque page (title, description,
+  // canonical, Open Graph, robots).
+  useEffect(() => {
+    applyPageSeo(currentPage);
+  }, [currentPage]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -170,23 +181,27 @@ export default function App() {
   const renderActivePage = () => {
     switch (currentPage) {
       case 'accueil':
-        return <PageAccueil setCurrentPage={setCurrentPage} />;
+        return <PageAccueil setCurrentPage={navigate} />;
       case 'prestations':
-        return <PagePrestations setCurrentPage={setCurrentPage} setGalleryFilter={setGalleryFilter} />;
+        return <PagePrestations setCurrentPage={navigate} setGalleryFilter={setGalleryFilter} />;
       case 'galerie':
         return <PageGalerie openModal={openModal} photos={photos} activeFilter={galleryFilter} setActiveFilter={setGalleryFilter} />;
       case 'contact':
         return <PageContact />;
+      case 'mentions-legales':
+        return <PageMentionsLegales />;
       case 'admin':
         return (
-          <PageAdmin 
-            setCurrentPage={setCurrentPage} 
-          />
+          <Suspense fallback={null}>
+            <PageAdmin 
+              setCurrentPage={navigate} 
+            />
+          </Suspense>
         );
       case '404':
-        return <Page404 setCurrentPage={setCurrentPage} />;
+        return <Page404 setCurrentPage={navigate} />;
       default:
-        return <PageAccueil setCurrentPage={setCurrentPage} />;
+        return <PageAccueil setCurrentPage={navigate} />;
     }
   };
 
@@ -198,7 +213,7 @@ export default function App() {
       {!isAdminPage && (
         <Header 
           currentPage={currentPage} 
-          setCurrentPage={setCurrentPage} 
+          setCurrentPage={navigate} 
           scrollToSection={scrollToSection} 
         />
       )}
@@ -211,7 +226,7 @@ export default function App() {
       {/* Footer element */}
       {!isAdminPage && (
         <Footer 
-          setCurrentPage={setCurrentPage} 
+          setCurrentPage={navigate} 
           openModal={openModal} 
         />
       )}
@@ -234,7 +249,7 @@ export default function App() {
             <button
               onClick={closeModal}
               className="absolute top-4 right-4 text-stone-400 hover:text-[#C5A059] focus:outline-none p-2 transition-colors z-20 cursor-pointer bg-white/80 rounded-full"
-              aria-label="Cerrar modal"
+              aria-label="Fermer la fenêtre"
             >
               <X className="w-5 h-5" />
             </button>

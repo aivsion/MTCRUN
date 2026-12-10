@@ -91,7 +91,7 @@ export default function PageGalerie({
             Savoir-Faire &amp; Perfectionnisme
           </span>
           <h1 className="font-serif text-4xl md:text-6xl font-medium tracking-normal">
-            Notre Galerie de Réalisations
+            Nos réalisations bois à La Réunion
           </h1>
           <div className="w-16 h-0.5 bg-[#C5A059] mx-auto my-4"></div>
           <p className="font-sans text-gray-300 font-light text-base md:text-xl max-w-2xl mx-auto leading-relaxed">
@@ -145,7 +145,12 @@ export default function PageGalerie({
                 >
                   <img
                     src={(photo.urls && photo.urls.length > 0) ? photo.urls[0] : (photo.url || '')}
-                    alt={photo.title}
+                    alt={[
+                      photo.title,
+                      photo.category ? photo.category.toLowerCase() : '',
+                      photo.location ? `à ${photo.location}` : '',
+                    ].filter(Boolean).join(' – ')}
+                    loading={index < 3 ? 'eager' : 'lazy'}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     referrerPolicy="no-referrer"
                   />

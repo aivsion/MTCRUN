@@ -3,6 +3,9 @@ import { Page } from '../types';
 import { motion } from 'motion/react';
 import { Leaf, Cpu, Timer, ArrowRight, GraduationCap, FileText, ShieldCheck, ExternalLink, TreePine } from 'lucide-react';
 import ECHOBAT_LOGO from '../assets/images/regenerated_image_1781250096754.png';
+import NavLink from './NavLink';
+// Import direct (pas de chargement différé) : le menu « Témoignages » et
+// « Identité » défile vers ces sections juste après le changement de page.
 import Testimonials from './Testimonials';
 
 interface PageAccueilProps {
@@ -33,7 +36,8 @@ export default function PageAccueil({ setCurrentPage }: PageAccueilProps) {
         <div className="absolute inset-0 z-0">
           <img
             src={HERO_ACCUEIL_BG}
-            alt="MTC RUN structure charpente s'ouvrant sur les montagnes"
+            alt="Structure de charpente en bois ouverte sur les montagnes"
+            fetchPriority="high"
             className="w-full h-full object-cover filter brightness-[0.45] scale-102 transition-transform duration-[2000s]"
             style={{ transform: 'scale(1.05)' }}
             referrerPolicy="no-referrer"
@@ -49,21 +53,22 @@ export default function PageAccueil({ setCurrentPage }: PageAccueilProps) {
             className="space-y-6"
           >
             <span className="font-sans text-xs md:text-sm uppercase tracking-[0.3em] text-[#C5A059] block">
-              Maîtrise Artisanale &amp; Innovation
+              L'Esprit MTC RUN · Maîtrise Artisanale &amp; Innovation
             </span>
-            <h1 className="font-serif text-5xl md:text-7xl font-semibold text-white tracking-normal leading-tight">
-              L'Esprit MTC RUN
+            <h1 className="font-serif text-4xl md:text-6xl font-semibold text-white tracking-normal leading-tight">
+              Charpente et menuiserie bois à La Réunion
             </h1>
             <p className="font-sans text-stone-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
-              L’alliance du savoir-faire artisanal et de l’ingénierie moderne pour bâtir l’exceptionnel au cœur de La Réunion.
+              Artisan du bois à Saint-Paul, MTC RUN CONSTRUCTION allie savoir-faire artisanal et ingénierie moderne : charpente traditionnelle, menuiserie sur mesure, terrasses, varangues et pergolas, partout sur l’île.
             </p>
             <div className="pt-8 flex flex-col sm:flex-row justify-center gap-4">
-              <button
-                onClick={() => setCurrentPage('galerie')}
+              <NavLink
+                page="galerie"
+                navigate={setCurrentPage}
                 className="bg-[#C5A059] hover:bg-[#b08d48] text-[#051a0f] font-sans text-xs tracking-wider uppercase font-bold px-8 py-4 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
               >
                 Découvrir nos créations
-              </button>
+              </NavLink>
               <button
                 onClick={() => {
                   const el = document.getElementById('heritage-section');
@@ -76,12 +81,13 @@ export default function PageAccueil({ setCurrentPage }: PageAccueilProps) {
             </div>
 
             <div className="pt-12 border-t border-white/10 mt-8 max-w-sm mx-auto text-center">
-              <button
-                onClick={() => setCurrentPage('contact')}
+              <NavLink
+                page="contact"
+                navigate={setCurrentPage}
                 className="w-full bg-transparent border-2 border-[#C5A059] hover:bg-[#051a0f] text-[#C5A059] hover:text-[#C5A059] font-sans text-xs tracking-[0.25em] uppercase font-bold py-4 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer hover:border-[#C5A059]"
               >
                 VOUS AVEZ UN PROJET ?
-              </button>
+              </NavLink>
             </div>
           </motion.div>
         </div>
@@ -132,15 +138,14 @@ export default function PageAccueil({ setCurrentPage }: PageAccueilProps) {
                   </p>
                   {engagement.id === 'devis' && (
                     <div className="pt-2">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setCurrentPage('contact');
-                        }}
+                      <NavLink
+                        page="contact"
+                        navigate={setCurrentPage}
+                        onClick={(e) => e.stopPropagation()}
                         className="w-full bg-transparent border-2 border-[#C5A059] hover:bg-[#051a0f] text-[#C5A059] hover:text-[#C5A059] font-sans text-xs tracking-[0.2em] uppercase font-bold py-3 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer hover:border-[#C5A059]"
                       >
                         VOUS AVEZ UN PROJET ?
-                      </button>
+                      </NavLink>
                     </div>
                   )}
                 </div>
@@ -169,7 +174,8 @@ export default function PageAccueil({ setCurrentPage }: PageAccueilProps) {
                 <div className="w-full h-24 flex items-center justify-center p-2 mb-6">
                   <img
                     src={ECHOBAT_LOGO}
-                    alt="Logo ÉCHOBAT"
+                    alt="Logo ÉCHOBAT, réseau de l'écoconstruction dont MTC RUN est adhérent"
+                    loading="lazy"
                     className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105"
                     referrerPolicy="no-referrer"
                   />
@@ -288,7 +294,8 @@ export default function PageAccueil({ setCurrentPage }: PageAccueilProps) {
               <div className="relative w-full max-w-md aspect-[3/4] bg-stone-200 shadow-2xl overflow-hidden group border border-[#C5A059]/20">
                 <img
                   src={DIRIGEANT_PORTRAIT}
-                  alt="Sébastien Boistel, Maitre d'œuvre de MTC RUN CONSTRUCTION"
+                  alt="Sébastien Boistel, gérant de MTC RUN CONSTRUCTION"
+                  loading="lazy"
                   className="w-full h-full object-cover filter brightness-[0.95] contrast-102 transition-transform duration-700 group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />

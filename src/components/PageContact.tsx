@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
-import { DIRIGEANT_PORTRAIT, MAP_PIN_URL } from '../data';
+import { DIRIGEANT_PORTRAIT, MAP_PIN_URL, CONTACT } from '../data';
 import { Phone, Mail, MapPin, Send, CheckCircle, Clock } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -70,10 +70,10 @@ export default function PageContact() {
               PRESTATIONS SUR MESURE
             </span>
             <h1 className="font-serif text-3xl md:text-5xl font-medium tracking-normal leading-tight">
-              Concrétisez votre Projet d'Exception...
+              Demandez votre devis gratuit
             </h1>
             <p className="font-sans text-stone-300 font-light text-sm md:text-base max-w-xl">
-              Nous étudions minutieusement chaque dossier de construction gros œuvre et d'aménagement bois haut de gamme à La Réunion.
+              Concrétisez votre projet d'exception : nous étudions minutieusement chaque demande de charpente, de menuiserie et d'aménagement bois, depuis Saint-Paul et sur toute l'île de La Réunion.
             </p>
           </div>
 
@@ -85,10 +85,10 @@ export default function PageContact() {
             <div className="text-left">
               <span className="block font-sans text-[10px] tracking-widest text-[#C5A059] uppercase font-bold">Ligne Directe</span>
               <a
-                href="tel:0692596520"
+                href={CONTACT.phoneHref}
                 className="block font-sans text-2xl md:text-3xl font-extrabold text-[#C5A059] hover:text-white transition-colors tracking-wide mt-1 focus:outline-none"
               >
-                0692 596 520
+                {CONTACT.phoneDisplay}
               </a>
             </div>
           </div>
@@ -112,7 +112,7 @@ export default function PageContact() {
                   <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-[#C5A059] flex-shrink-0">
                     <img
                       src={DIRIGEANT_PORTRAIT}
-                      alt="Sébastien Boistel"
+                      alt="Sébastien Boistel, gérant de MTC RUN CONSTRUCTION"
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
                     />
@@ -176,7 +176,7 @@ export default function PageContact() {
                   {/* Marker Pin inside a beautifully rendered card */}
                   <div className="relative z-10 bg-white/95 backdrop-blur-sm border border-[#C5A059]/40 p-4 shadow-2xl flex items-center gap-3.5 group-hover:border-[#C5A059] transition-colors duration-300">
                     <div className="w-10 h-10 p-1 bg-[#051a0f] border border-[#C5A059]/20 flex items-center justify-center flex-shrink-0">
-                      <img src={MAP_PIN_URL} className="w-7 h-7" alt="Bureau MTC Pin" />
+                      <img src={MAP_PIN_URL} className="w-7 h-7" alt="" aria-hidden="true" />
                     </div>
                     <div>
                       <span className="block font-serif text-sm font-bold text-[#051a0f] tracking-wide">BUREAU MTC</span>
@@ -189,6 +189,23 @@ export default function PageContact() {
                     -21.0735° S, 55.2669° E
                   </div>
                 </div>
+              </div>
+
+              {/* Zone d'intervention et lien vers la fiche Google (SEO local) */}
+              <div className="space-y-3">
+                <h2 className="font-sans text-[10px] tracking-widest text-gray-400 uppercase font-bold">Zone d'intervention</h2>
+                <p className="font-sans text-sm md:text-base text-gray-700 font-light leading-relaxed">
+                  Basés à Saint-Paul, nous intervenons sur toute l'île de La Réunion pour vos travaux de charpente, de menuiserie et d'aménagement bois, du lundi au vendredi de 8h à 18h.
+                </p>
+                <a
+                  href={CONTACT.googleBusinessUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-wider font-bold text-[#051a0f] hover:text-[#C5A059] transition-colors"
+                >
+                  <MapPin className="w-4 h-4 text-[#C5A059]" />
+                  Voir MTC RUN CONSTRUCTION sur Google Maps
+                </a>
               </div>
             </div>
 

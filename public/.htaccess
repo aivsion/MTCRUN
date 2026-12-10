@@ -1,16 +1,42 @@
+# Vraie page 404 (générée par scripts/prerender.ts) : les URL inconnues
+# renvoient un code 404 au lieu de la page d'accueil (fin des « soft 404 »).
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # 1. Une seule version du site : www.mtcrun.re -> https://mtcrun.re (301)
+  RewriteCond %{HTTP_HOST} ^www\.mtcrun\.re$ [NC]
+  RewriteRule ^(.*)$ https://mtcrun.re/$1 [R=301,L]
+
   RewriteRule ^index\.html$ - [L]
+
+  # 2. Anciennes adresses et variantes -> adresse officielle (301)
+  RewriteRule ^realisations/?$ /galerie [R=301,L,NC]
+  RewriteRule ^(prestations|galerie|contact|mentions-legales)/$ /$1 [R=301,L]
+  # Ancien site statique (gallery.html) et accès direct aux fichiers .html
+  RewriteRule ^gallery\.html$ /galerie [R=301,L,NC]
+  RewriteCond %{THE_REQUEST} \s/(prestations|galerie|contact|mentions-legales)\.html[\s?]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # 3. Pages prérendues : /prestations sert prestations.html (URL inchangée)
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(prestations|galerie|contact|mentions-legales)$ /$1.html [L]
+
+  # 4. Espace d'administration : application React (non indexé, voir robots.txt)
+  RewriteRule ^admin/?$ /index.html [L,NC]
+
+  # Tout le reste (fichiers absents) tombe sur ErrorDocument 404 ci-dessus.
 </IfModule>
 
 <IfModule mod_mime.c>
   AddType application/javascript .js
   AddType application/javascript .mjs
   AddType text/css .css
+  AddType text/plain .txt
+  AddCharset UTF-8 .txt .html .xml
 </IfModule>
 
 # Compression des fichiers texte
