@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ADMIN
+Disallow: /admin
+
+Sitemap: https://mtcrun.re/sitemap.xml
